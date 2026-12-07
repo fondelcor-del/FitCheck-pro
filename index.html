@@ -375,6 +375,9 @@
           <!-- Avvisi pratici -->
           <div id="verdict-alerts" class="space-y-2"></div>
 
+          <!-- Promemoria Stile Personale (contestuale alla categoria attiva) -->
+          <div id="verdict-style-reminder" class="hidden"></div>
+
           <!-- Checklist -->
           <div class="pt-2 border-t border-slate-800 space-y-1.5">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Verifica rapida sullo store</span>
@@ -485,6 +488,9 @@
           <!-- Dettaglio zona per zona con barre visuali -->
           <div id="cm-zones-breakdown" class="space-y-2.5"></div>
 
+          <!-- Promemoria Stile Personale in Verifica CM -->
+          <div id="cm-style-reminder" class="hidden"></div>
+
           <!-- Azione rapida verso AI con i cm già inclusi -->
           <div class="pt-2 border-t border-slate-800 grid grid-cols-2 gap-2">
             <button
@@ -523,7 +529,7 @@
               <span>Consulente AI</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-              Conosce automaticamente misure corpo, <strong>Capi Campione</strong>, confronto CM, Diario e legge gli <strong>screenshot</strong> delle schede prodotto e tabelle taglie.
+              Conosce automaticamente misure corpo, <strong>Capi Campione</strong>, <strong>Guida Stile</strong>, confronto CM, Diario e legge gli <strong>screenshot</strong> delle schede prodotto e tabelle taglie.
             </p>
           </div>
           <span id="ai-mode-badge" class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
@@ -898,27 +904,93 @@
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Azioni Profilo -->
-        <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
-          <button type="button" id="btn-save-profile" class="w-full min-h-[48px] rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-bold shadow-sm transition-all">
-            Salva Profilo sul Dispositivo
+      <!-- Sezione 3: ANALISI CORPOREA & GUIDA STILE PERSONALE -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigo-200 space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 block">Stile &amp; Proporzioni</span>
+            <h2 class="text-base font-extrabold text-slate-900">Analisi Corporea &amp; Guida Stile</h2>
+            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+              Valutazioni, punti di forza e regole pratiche su tagli, volumi e scarpe. Mostrate come promemoria in <em>Assistente</em> e lette dal <em>Consulente AI</em>.
+            </p>
+          </div>
+          <span id="style-profile-status-badge" class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200">
+            Vuota
+          </span>
+        </div>
+
+        <!-- Vista Lettura strutturata (pulita e scansionabile su mobile) -->
+        <div id="style-profile-display" class="space-y-2.5"></div>
+
+        <!-- Pulsante per aprire/chiudere l'editor dei testi -->
+        <button
+          type="button"
+          id="btn-toggle-style-editor"
+          class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+        >
+          <span id="btn-toggle-style-editor-label">Modifica Analisi &amp; Consigli di Stile</span>
+        </button>
+
+        <!-- Editor completo (7 campi auto-salvati in locale e inclusi nel JSON) -->
+        <div id="style-profile-editor" class="hidden pt-2 border-t border-indigo-100 space-y-3 fade-in">
+          <div>
+            <label for="style-body-shape" class="block text-xs font-bold text-slate-800 mb-1">Struttura Corporea &amp; Proporzioni</label>
+            <textarea id="style-body-shape" rows="3" placeholder="Es. Forma generale, rapporto torace/bacino, baricentro, proporzione gambe/busto..." class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-medium leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div>
+            <label for="style-strengths" class="block text-xs font-bold text-emerald-800 mb-1">Punti di Forza da Valorizzare</label>
+            <textarea id="style-strengths" rows="2" placeholder="Es. Spalle, collo regolare, statura, braccia proporzionate..." class="w-full p-2.5 rounded-xl bg-emerald-50/40 border border-emerald-300 text-slate-900 text-xs font-medium leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <div>
+            <label for="style-avoid-rules" class="block text-xs font-bold text-rose-800 mb-1">Cosa Evitare Assolutamente</label>
+            <textarea id="style-avoid-rules" rows="3" placeholder="Es. Tagli, lunghezze, aperture fondo o volumi che penalizzano la figura..." class="w-full p-2.5 rounded-xl bg-rose-50/40 border border-rose-300 text-slate-900 text-xs font-medium leading-relaxed focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+          </div>
+
+          <div>
+            <label for="style-top-rules" class="block text-xs font-bold text-indigo-900 mb-1">Regole Top, Camicie, Maglioni &amp; Capispalla</label>
+            <textarea id="style-top-rules" rows="3" placeholder="Es. Lunghezza busto ideale, grammatura tessuti, spalle strutturate, layering..." class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-medium leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div>
+            <label for="style-bottom-rules" class="block text-xs font-bold text-indigo-900 mb-1">Regole Jeans, Pantaloni &amp; Shorts</label>
+            <textarea id="style-bottom-rules" rows="3" placeholder="Es. Altezza vita, tagli migliori, apertura fondo caviglia in cm, lunghezza shorts..." class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-medium leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div>
+            <label for="style-shoe-rules" class="block text-xs font-bold text-sky-900 mb-1">Regole Scarpe &amp; Proporzione Piede</label>
+            <textarea id="style-shoe-rules" rows="3" placeholder="Es. Forme consigliate, contrasto colore pantalone-scarpa, abbinamenti..." class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-medium leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+          </div>
+
+          <div>
+            <label for="style-extra-notes" class="block text-xs font-bold text-slate-800 mb-1">Altri Consigli (Colori, Tessuti, Proporzioni &amp; Note)</label>
+            <textarea id="style-extra-notes" rows="3" placeholder="Es. Regola 1/3-2/3, palette colori, note personali per lo shopping..." class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-medium leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Azioni Profilo, Backup JSON & Reset -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 flex flex-col gap-2.5">
+        <button type="button" id="btn-save-profile" class="w-full min-h-[48px] rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-bold shadow-sm transition-all">
+          Salva Profilo sul Dispositivo
+        </button>
+
+        <button type="button" id="btn-open-sync-2" class="w-full min-h-[46px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+          <span>Esporta / Importa Profilo Completo (JSON)</span>
+        </button>
+
+        <div class="pt-1">
+          <button type="button" id="btn-ask-clear-all" class="w-full min-h-[40px] rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition-colors">
+            Azzera tutti i dati locali
           </button>
-
-          <button type="button" id="btn-open-sync-2" class="w-full min-h-[46px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
-            <span>Esporta / Importa Profilo Completo (JSON)</span>
-          </button>
-
-          <div class="pt-1">
-            <button type="button" id="btn-ask-clear-all" class="w-full min-h-[40px] rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition-colors">
-              Azzera tutti i dati locali
-            </button>
-            <div id="confirm-clear-box" class="hidden mt-2 p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-2.5">
-              <p class="text-xs font-semibold text-rose-900">Confermi di cancellare profilo, capi campione e diario da questo dispositivo?</p>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="btn-cancel-clear" class="min-h-[40px] rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold">Annulla</button>
-                <button type="button" id="btn-confirm-clear" class="min-h-[40px] rounded-lg bg-rose-600 text-white text-xs font-bold">Sì, cancella tutto</button>
-              </div>
+          <div id="confirm-clear-box" class="hidden mt-2 p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-2.5">
+            <p class="text-xs font-semibold text-rose-900">Confermi di cancellare profilo, capi campione, guida stile e diario da questo dispositivo?</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btn-cancel-clear" class="min-h-[40px] rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold">Annulla</button>
+              <button type="button" id="btn-confirm-clear" class="min-h-[40px] rounded-lg bg-rose-600 text-white text-xs font-bold">Sì, cancella tutto</button>
             </div>
           </div>
         </div>
@@ -1014,7 +1086,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Esporta / Importa Profilo (JSON)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Include misure, capi campione e diario. La chiave API Gemini resta sempre esclusa.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Include misure, capi campione, guida stile e diario. La chiave API Gemini resta sempre esclusa.</p>
         </div>
         <button type="button" id="btn-close-sync" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold" aria-label="Chiudi">✕</button>
       </div>
@@ -1091,10 +1163,32 @@
             top: { chestFlat: '', shoulder: '', length: '', sleeve: '' },
             outer: { chestFlat: '', shoulder: '', length: '', sleeve: '' },
             bottom: { waistFlat: '', thighFlat: '', inseam: '', hem: '' }
+          },
+          styleProfile: {
+            bodyShape: '',
+            strengths: '',
+            avoidRules: '',
+            topRules: '',
+            bottomRules: '',
+            shoeRules: '',
+            extraNotes: ''
           }
         },
         notes: []
       };
+
+      function sanitizeStyleProfile(rawSp) {
+        const sp = (rawSp && typeof rawSp === 'object') ? rawSp : {};
+        return {
+          bodyShape: typeof sp.bodyShape === 'string' ? sp.bodyShape.trim() : '',
+          strengths: typeof sp.strengths === 'string' ? sp.strengths.trim() : '',
+          avoidRules: typeof sp.avoidRules === 'string' ? sp.avoidRules.trim() : '',
+          topRules: typeof sp.topRules === 'string' ? sp.topRules.trim() : '',
+          bottomRules: typeof sp.bottomRules === 'string' ? sp.bottomRules.trim() : '',
+          shoeRules: typeof sp.shoeRules === 'string' ? sp.shoeRules.trim() : '',
+          extraNotes: typeof sp.extraNotes === 'string' ? sp.extraNotes.trim() : ''
+        };
+      }
 
       function loadFromStorage() {
         try {
@@ -1112,7 +1206,8 @@
                 top: { ...DEFAULT_STATE.profile.benchmarks.top, ...(bm.top || {}) },
                 outer: { ...DEFAULT_STATE.profile.benchmarks.outer, ...(bm.outer || {}) },
                 bottom: { ...DEFAULT_STATE.profile.benchmarks.bottom, ...(bm.bottom || {}) }
-              }
+              },
+              styleProfile: sanitizeStyleProfile(prof.styleProfile)
             },
             notes: Array.isArray(parsed && parsed.notes) ? parsed.notes : []
           };
@@ -1439,6 +1534,7 @@
         cmWinner: 'A',
         // Stato Profilo & Diario
         activeBenchTab: 'top',
+        styleEditorOpen: false,
         notesSearch: '',
         notesFilter: 'all',
         // Stato AI
@@ -1477,12 +1573,30 @@
         { cm: 30.0, eu: 46.0, usM: 12.0, uk: 11.0 },
         { cm: 30.5, eu: 47.0, usM: 12.5, uk: 11.5 },
         { cm: 31.0, eu: 47.5, usM: 13.0, uk: 12.0 },
-        { cm: 31.5, eu: 48.5, usM: 13.5, uk: 12.5 },
-        { cm: 32.0, eu: 49.0, usM: 14.0, uk: 13.0 }
+        { cm: 31.5, eu: 48.0, usM: 13.5, uk: 12.5 },
+        { cm: 32.0, eu: 48.5, usM: 14.0, uk: 13.0 }
       ];
 
-      function clamp(val, min, max) {
-        return Math.min(max, Math.max(min, val));
+      function clamp(v, min, max) {
+        return Math.min(max, Math.max(min, v));
+      }
+
+      function hasAnyStyleProfile() {
+        const sp = (appData.profile && appData.profile.styleProfile) || {};
+        return Object.values(sp).some((v) => typeof v === 'string' && v.trim() !== '');
+      }
+
+      function hasAnyProfileData() {
+        const p = appData.profile || {};
+        const scalarKeys = [
+          'heightCm', 'weightKg', 'chestCm', 'shoulderCm', 'waistCm',
+          'hipsCm', 'thighCm', 'inseamCm', 'sleeveCm', 'jeansW', 'jeansL',
+          'pantsEu', 'topAlpha', 'shirtCollarCm', 'shoeCm', 'shoeEu'
+        ];
+        if (scalarKeys.some((k) => p[k] !== '' && p[k] !== null && p[k] !== undefined)) return true;
+        const bm = p.benchmarks || {};
+        if (['top', 'outer', 'bottom'].some((g) => Object.values(bm[g] || {}).some((v) => v !== '' && v !== null && v !== undefined))) return true;
+        return hasAnyStyleProfile();
       }
 
       function toNum(v) {
@@ -1547,18 +1661,6 @@
         const idx = ALPHA_STEPS.indexOf(alpha);
         if (idx === -1) return 'M';
         return ALPHA_STEPS[clamp(idx + delta, 0, ALPHA_STEPS.length - 1)];
-      }
-
-      function hasAnyProfileData() {
-        const p = appData.profile || {};
-        const scalarKeys = [
-          'heightCm', 'weightKg', 'chestCm', 'shoulderCm', 'waistCm',
-          'hipsCm', 'thighCm', 'inseamCm', 'sleeveCm', 'jeansW', 'jeansL',
-          'pantsEu', 'topAlpha', 'shirtCollarCm', 'shoeCm', 'shoeEu'
-        ];
-        if (scalarKeys.some((k) => p[k] !== '' && p[k] !== null && p[k] !== undefined)) return true;
-        const bm = p.benchmarks || {};
-        return ['top', 'outer', 'bottom'].some((g) => Object.values(bm[g] || {}).some((v) => v !== '' && v !== null && v !== undefined));
       }
 
       /* -------------------------------------------------------------------
@@ -2771,11 +2873,129 @@
 
         const checkUl = document.getElementById('verdict-checklist');
         checkUl.innerHTML = (res.checklist || []).map((c) => `<li>• ${escapeHtml(c)}</li>`).join('');
+        renderStyleReminders();
       }
 
       /* -------------------------------------------------------------------
-         8. PROFILO, CAPI CAMPIONE & DIARIO
+         8. PROFILO, CAPI CAMPIONE, GUIDA STILE & DIARIO
          ------------------------------------------------------------------- */
+      function formatMultilineStyleHtml(rawText) {
+        const lines = String(rawText || '')
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean);
+        if (!lines.length) return '';
+        if (lines.length === 1) {
+          return `<p class="leading-relaxed">${escapeHtml(lines[0].replace(/^[-•*]\s*/, ''))}</p>`;
+        }
+        return `<ul class="space-y-1 leading-relaxed">${lines.map((l) => {
+          const clean = l.replace(/^[-•*]\s*/, '');
+          return `<li class="flex items-start gap-1.5"><span class="opacity-60 font-bold">•</span><span>${escapeHtml(clean)}</span></li>`;
+        }).join('')}</ul>`;
+      }
+
+      function renderStyleProfileCard() {
+        const display = document.getElementById('style-profile-display');
+        const badge = document.getElementById('style-profile-status-badge');
+        const editor = document.getElementById('style-profile-editor');
+        const toggleLbl = document.getElementById('btn-toggle-style-editor-label');
+        if (!display) return;
+
+        const sp = sanitizeStyleProfile(appData.profile.styleProfile);
+        const sections = [
+          { key: 'bodyShape', title: 'Struttura & Proporzioni', boxCls: 'bg-slate-50 border-slate-200 text-slate-800', titleCls: 'text-slate-900' },
+          { key: 'strengths', title: 'Punti di Forza', boxCls: 'bg-emerald-50/70 border-emerald-200 text-emerald-950', titleCls: 'text-emerald-900' },
+          { key: 'avoidRules', title: 'Cosa Evitare Assolutamente', boxCls: 'bg-rose-50/70 border-rose-200 text-rose-950', titleCls: 'text-rose-900' },
+          { key: 'topRules', title: 'Top, Camicie, Maglioni & Capispalla', boxCls: 'bg-indigo-50/60 border-indigo-200 text-indigo-950', titleCls: 'text-indigo-900' },
+          { key: 'bottomRules', title: 'Jeans, Pantaloni & Shorts', boxCls: 'bg-indigo-50/60 border-indigo-200 text-indigo-950', titleCls: 'text-indigo-900' },
+          { key: 'shoeRules', title: 'Scarpe & Proporzione Piede', boxCls: 'bg-sky-50/70 border-sky-200 text-sky-950', titleCls: 'text-sky-900' },
+          { key: 'extraNotes', title: 'Colori, Tessuti & Strategia', boxCls: 'bg-amber-50/60 border-amber-200 text-amber-950', titleCls: 'text-amber-900' }
+        ].filter((sec) => sp[sec.key]);
+
+        if (badge) {
+          if (sections.length) {
+            badge.textContent = `${sections.length}/7 compilate`;
+            badge.className = 'shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
+          } else {
+            badge.textContent = 'Vuota';
+            badge.className = 'shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200';
+          }
+        }
+
+        if (!sections.length) {
+          display.innerHTML = `
+            <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500 leading-relaxed">
+              Nessuna valutazione o consiglio di stile salvato. Premi il pulsante qui sotto per compilarla oppure importa il tuo <strong>JSON</strong> completo.
+            </div>
+          `;
+        } else {
+          display.innerHTML = sections.map((sec) => `
+            <div class="p-3 rounded-xl border text-xs space-y-1 ${sec.boxCls}">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider ${sec.titleCls}">${escapeHtml(sec.title)}</div>
+              ${formatMultilineStyleHtml(sp[sec.key])}
+            </div>
+          `).join('');
+        }
+
+        if (editor) editor.classList.toggle('hidden', !sessionState.styleEditorOpen);
+        if (toggleLbl) {
+          toggleLbl.textContent = sessionState.styleEditorOpen
+            ? 'Chiudi Modifica Guida Stile'
+            : (sections.length ? 'Modifica Analisi & Consigli di Stile' : 'Compila Analisi & Consigli di Stile');
+        }
+      }
+
+      function renderStyleReminders() {
+        const quickBox = document.getElementById('verdict-style-reminder');
+        const cmBox = document.getElementById('cm-style-reminder');
+        const sp = sanitizeStyleProfile(appData.profile.styleProfile);
+        const cat = sessionState.category;
+
+        const isBottom = cat === 'jeans' || cat === 'pants' || cat === 'shorts';
+        const isShoes = cat === 'shoes';
+        const mainKey = isShoes ? 'shoeRules' : isBottom ? 'bottomRules' : 'topRules';
+        const mainTitle = isShoes
+          ? 'Regole Scarpe & Proporzione'
+          : isBottom
+            ? 'Regole Pantaloni, Jeans & Volumi'
+            : 'Regole Top, Maglie & Capispalla';
+
+        const blocks = [];
+        if (sp[mainKey]) blocks.push({ title: mainTitle, text: sp[mainKey], accent: 'text-indigo-300' });
+        if (sp.avoidRules) blocks.push({ title: 'Da evitare', text: sp.avoidRules, accent: 'text-rose-300' });
+        if (!blocks.length && sp.bodyShape) blocks.push({ title: 'Proporzioni Profilo', text: sp.bodyShape, accent: 'text-indigo-300' });
+
+        const applyToTarget = (el) => {
+          if (!el) return;
+          if (!blocks.length) {
+            el.classList.add('hidden');
+            el.innerHTML = '';
+            return;
+          }
+          el.classList.remove('hidden');
+          el.innerHTML = `
+            <details class="rounded-xl bg-indigo-950/60 border border-indigo-400/30 px-3 py-2 text-xs text-slate-200 group">
+              <summary class="font-bold text-indigo-200 cursor-pointer select-none flex items-center justify-between gap-2">
+                <span>Promemoria Stile Personale (${escapeHtml(CATEGORY_CONFIG[cat].label)})</span>
+                <span class="text-[10px] font-semibold text-indigo-300 group-open:hidden">Apri</span>
+                <span class="text-[10px] font-semibold text-indigo-300 hidden group-open:inline">Chiudi</span>
+              </summary>
+              <div class="mt-2 pt-2 border-t border-indigo-400/20 space-y-2 text-[11px]">
+                ${blocks.map((b) => `
+                  <div class="space-y-0.5">
+                    <div class="font-extrabold uppercase tracking-wider text-[10px] ${b.accent}">${escapeHtml(b.title)}</div>
+                    ${formatMultilineStyleHtml(b.text)}
+                  </div>
+                `).join('')}
+              </div>
+            </details>
+          `;
+        };
+
+        applyToTarget(quickBox);
+        applyToTarget(cmBox);
+      }
+
       function renderBenchmarkTabs() {
         document.querySelectorAll('.bench-tab-btn').forEach((btn) => {
           const active = btn.getAttribute('data-bench-group') === sessionState.activeBenchTab;
@@ -2832,8 +3052,18 @@
         setVal('prof-inseam-cm', p.inseamCm);
         setVal('prof-sleeve-cm', p.sleeveCm);
 
+        const sp = sanitizeStyleProfile(p.styleProfile);
+        setVal('style-body-shape', sp.bodyShape);
+        setVal('style-strengths', sp.strengths);
+        setVal('style-avoid-rules', sp.avoidRules);
+        setVal('style-top-rules', sp.topRules);
+        setVal('style-bottom-rules', sp.bottomRules);
+        setVal('style-shoe-rules', sp.shoeRules);
+        setVal('style-extra-notes', sp.extraNotes);
+
         renderBenchmarkTabs();
         renderCustomMeasuresList();
+        renderStyleProfileCard();
       }
 
       function readProfileFormAndSave(silent) {
@@ -2883,6 +3113,15 @@
               inseam: getVal('bench-bot-inseam'),
               hem: getVal('bench-bot-hem')
             }
+          },
+          styleProfile: {
+            bodyShape: getVal('style-body-shape'),
+            strengths: getVal('style-strengths'),
+            avoidRules: getVal('style-avoid-rules'),
+            topRules: getVal('style-top-rules'),
+            bottomRules: getVal('style-bottom-rules'),
+            shoeRules: getVal('style-shoe-rules'),
+            extraNotes: getVal('style-extra-notes')
           }
         };
 
@@ -2897,6 +3136,8 @@
         renderVerdict();
         renderCmBenchmarkBanner();
         renderCmVerdict();
+        renderStyleProfileCard();
+        renderStyleReminders();
         if (!silent) showToast('Profilo salvato su questo dispositivo');
       }
 
@@ -3045,6 +3286,20 @@
           lines.push('', '=== CAPI CAMPIONE (MISURE PIATTE PERFETTE) ===', ...bmLines);
         }
 
+        // Analisi Corporea & Guida Stile Personale
+        const sp = sanitizeStyleProfile(p.styleProfile);
+        const spLines = [];
+        if (sp.bodyShape) spLines.push(`- Struttura & Proporzioni: ${sp.bodyShape.replace(/\n+/g, ' ; ')}`);
+        if (sp.strengths) spLines.push(`- Punti di forza: ${sp.strengths.replace(/\n+/g, ' ; ')}`);
+        if (sp.avoidRules) spLines.push(`- Cosa evitare assolutamente: ${sp.avoidRules.replace(/\n+/g, ' ; ')}`);
+        if (sp.topRules) spLines.push(`- Regole Top/Camicie/Giacche: ${sp.topRules.replace(/\n+/g, ' ; ')}`);
+        if (sp.bottomRules) spLines.push(`- Regole Jeans/Pantaloni/Shorts: ${sp.bottomRules.replace(/\n+/g, ' ; ')}`);
+        if (sp.shoeRules) spLines.push(`- Regole Scarpe & Piede: ${sp.shoeRules.replace(/\n+/g, ' ; ')}`);
+        if (sp.extraNotes) spLines.push(`- Note extra stile & colori: ${sp.extraNotes.replace(/\n+/g, ' ; ')}`);
+        if (spLines.length) {
+          lines.push('', '=== ANALISI CORPOREA & GUIDA STILE PERSONALE ===', ...spLines);
+        }
+
         // Capo attualmente analizzato + Verifica CM
         if (sessionState.aiIncludeContext) {
           const cfg = CATEGORY_CONFIG[sessionState.category];
@@ -3077,11 +3332,11 @@
 
       function buildSuperPrompt(q, hasImages = false) {
         const defaultQuestion = hasImages
-          ? 'Analizza gli screenshot allegati (scheda prodotto, composizione e/o tabella taglie), confrontali con le mie misure corporee e i miei Capi Campione, e dimmi quale taglia prendere e perché.'
-          : 'Quale taglia mi consigli e perché?';
+          ? 'Analizza gli screenshot allegati (scheda prodotto, composizione e/o tabella taglie), confrontali con le mie misure corporee, i miei Capi Campione e la mia Guida Stile Personale, e dimmi quale taglia prendere e se il taglio valorizza la mia struttura.'
+          : 'Quale taglia mi consigli e questo capo valorizza le mie proporzioni?';
 
         const parts = [
-          'Agisci come modellista ed esperto di taglie per shopping online. Rispondi in italiano in modo diretto, sintetico e matematico (taglia consigliata, confronto in cm con i miei capi campione/corpo, rischio reso).',
+          'Agisci come modellista e consulente di stile personale per shopping online. Rispondi in italiano in modo diretto, sintetico e matematico: 1) Taglia consigliata con confronto in cm rispetto a Capi Campione e misure corpo; 2) Coerenza estetica con la mia Analisi Corporea & Guida Stile (segnala subito se il capo viola una regola "Cosa evitare", es. apertura fondo, lunghezza busto, vita bassa o volumi); 3) Rischio reso.',
           '',
           buildAiContextBlock()
         ];
@@ -3907,7 +4162,7 @@
           contents,
           systemInstruction: {
             parts: [{
-              text: 'Sei il consulente esperto di vestibilità e modellistica di FitCheck Pro. Rispondi in italiano in modo conciso, pratico e leggibile su iPhone. Quando l’utente allega screenshot di store (schede prodotto, foto indossate, composizione o tabelle taglie): 1) Estrai subito i dati rilevanti letti dall’immagine (brand/modello, composizione, taglio, altezza/taglia del modello se presenti, e misure chiave in cm — convertendo eventuali pollici in cm e distinguendo tra misure del CORPO e misure del CAPO piatto/circonferenza); 2) Confrontali matematicamente con i Capi Campione in cm, le misure corporee e il Diario forniti nel contesto; 3) Dai un verdetto netto: Taglia consigliata, perché in cm/agio, ed eventuali rischi di reso (es. maniche, cosce, ritiro). Se un dato nello screenshot è sfocato o manca, dichiaralo chiaramente senza inventare numeri.'
+              text: 'Sei il consulente esperto di vestibilità, modellistica e proporzioni corporee di FitCheck Pro. Rispondi in italiano in modo conciso, pratico e leggibile su iPhone. Quando l’utente allega screenshot di store (schede prodotto, foto indossate, composizione o tabelle taglie) o fa domande: 1) Estrai subito i dati rilevanti letti dall’immagine (brand/modello, composizione, taglio, altezza/taglia del modello se presenti, e misure chiave in cm — convertendo eventuali pollici in cm e distinguendo tra misure del CORPO e misure del CAPO piatto/circonferenza); 2) Confrontali matematicamente con i Capi Campione in cm, le misure corporee e il Diario forniti nel contesto; 3) Incrocia il capo con l’Analisi Corporea & Guida Stile Personale dell’utente se presente (segnalando con onestà e senza giri di parole se il taglio, la lunghezza, la vita o il fondo caviglia valorizzano le sue proporzioni oppure violano le regole "Cosa evitare"); 4) Dai un verdetto netto: Taglia consigliata, giudizio stilistico sulle sue proporzioni ed eventuali rischi di reso. Se un dato nello screenshot è sfocato o manca, dichiaralo chiaramente senza inventare numeri.'
             }]
           }
         };
@@ -4015,7 +4270,8 @@
                 top: { ...DEFAULT_STATE.profile.benchmarks.top, ...(bm.top || {}) },
                 outer: { ...DEFAULT_STATE.profile.benchmarks.outer, ...(bm.outer || {}) },
                 bottom: { ...DEFAULT_STATE.profile.benchmarks.bottom, ...(bm.bottom || {}) }
-              }
+              },
+              styleProfile: sanitizeStyleProfile(prof.styleProfile)
             },
             notes: safeNotes
           };
@@ -4061,6 +4317,8 @@
         renderCmBenchmarkBanner();
         renderCmInputsGrid();
         renderCmVerdict();
+        renderStyleProfileCard();
+        renderStyleReminders();
         renderNotesList();
         renderAiSection();
       }
@@ -4277,7 +4535,7 @@
           });
         });
 
-        // Auto-salvataggio silenzioso Profilo & Capi Campione
+        // Auto-salvataggio silenzioso Profilo, Capi Campione & Guida Stile
         [
           'bench-top-chest', 'bench-top-shoulder', 'bench-top-length', 'bench-top-sleeve',
           'bench-outer-chest', 'bench-outer-shoulder', 'bench-outer-length', 'bench-outer-sleeve',
@@ -4285,12 +4543,19 @@
           'prof-height', 'prof-weight', 'prof-chest', 'prof-shoulder', 'prof-waist-cm',
           'prof-hips-cm', 'prof-thigh-cm', 'prof-inseam-cm', 'prof-sleeve-cm', 'prof-foot-type',
           'prof-jeans-w', 'prof-jeans-l', 'prof-pants-eu', 'prof-top-alpha',
-          'prof-shirt-collar', 'prof-top-pref', 'prof-shoe-cm', 'prof-shoe-eu'
+          'prof-shirt-collar', 'prof-top-pref', 'prof-shoe-cm', 'prof-shoe-eu',
+          'style-body-shape', 'style-strengths', 'style-avoid-rules',
+          'style-top-rules', 'style-bottom-rules', 'style-shoe-rules', 'style-extra-notes'
         ].forEach((id) => {
           const el = document.getElementById(id);
           if (!el) return;
           el.addEventListener('input', () => readProfileFormAndSave(true));
           el.addEventListener('change', () => readProfileFormAndSave(true));
+        });
+
+        document.getElementById('btn-toggle-style-editor').addEventListener('click', () => {
+          sessionState.styleEditorOpen = !sessionState.styleEditorOpen;
+          renderStyleProfileCard();
         });
 
         document.getElementById('btn-save-profile').addEventListener('click', () => readProfileFormAndSave(false));
@@ -4330,6 +4595,7 @@
           sessionState.cmValuesA = {};
           sessionState.cmValuesB = {};
           sessionState.cmWinner = 'A';
+          sessionState.styleEditorOpen = false;
           sessionState.notesSearch = '';
           sessionState.notesFilter = 'all';
           document.getElementById('input-quick-brand').value = '';
