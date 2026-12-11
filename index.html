@@ -3652,6 +3652,7 @@
                 <div class="max-w-[95%] p-3 rounded-2xl rounded-bl-md bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed space-y-2">
                   <div class="font-bold text-amber-900">${escapeHtml(msg.title)}</div>
                   <p>${escapeHtml(msg.text)}</p>
+                  ${msg.detail ? `<div class="p-2 rounded-xl bg-white/80 border border-amber-200/90 font-mono text-[10px] text-amber-900/90 break-words leading-snug">Dettaglio Google: ${escapeHtml(msg.detail)}</div>` : ''}
                   <div class="flex flex-wrap gap-1.5 pt-0.5">
                     <button type="button" class="btn-fallback-copy px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-bold">
                       Copia Super-Prompt (1-Tap)
@@ -3664,16 +3665,20 @@
               </div>
             `;
           }
+
+          // Bolla risposta del modello AI
           return `
             <div class="flex justify-start">
-              <div class="max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100 border border-slate-200/90 text-xs text-slate-800 leading-relaxed">
+              <div class="max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100 border border-slate-200/90 text-xs text-slate-800 leading-relaxed shadow-sm">
                 ${formatAiReplyHtml(msg.text)}
               </div>
             </div>
           `;
         }).join('');
 
-        // Collega i pulsanti di fallback dentro i messaggi della chat
+        box.scrollTop = box.scrollHeight;
+
+        // Listener pulsanti nei box di fallback
         box.querySelectorAll('.btn-fallback-copy').forEach((btn) => {
           btn.addEventListener('click', () => {
             const lastUser = [...sessionState.aiMessages].reverse().find((m) => m.role === 'user');
@@ -3681,37 +3686,48 @@
             const hasImgs = Boolean((lastUser && lastUser.images && lastUser.images.length) || sessionState.aiPendingImages.length);
             copyTextSafe(
               buildSuperPrompt(q, hasImgs),
-              hasImgs ? 'Super-prompt copiato: incollalo e allega lo screenshot in Gemini/ChatGPT' : 'Super-prompt copiato per Gemini / ChatGPT'
+              hasImgs ? 'Super-prompt copiato: incollalo e allega lo screenshot in Gemini/ChatGPT' : 'Super-prompt copiato negli appunti'
             );
           });
         });
+
         box.querySelectorAll('.btn-fallback-open-key').forEach((btn) => {
           btn.addEventListener('click', () => {
             const det = document.getElementById('ai-key-details');
+            const keyInp = document.getElementById('input-ai-api-key');
             if (det) det.open = true;
-            const inp = document.getElementById('input-ai-api-key');
-            if (inp) inp.focus();
+            if (keyInp) {
+              keyInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              setTimeout(() => keyInp.focus(), 180);
+            }
           });
         });
 
+        // Listener pulsanti rapidi della card Auto-Fill
         box.querySelectorAll('.btn-autofill-goto-quick').forEach((btn) => {
           btn.addEventListener('click', () => {
             sessionState.activeTab = 'assistant';
             sessionState.assistantMode = 'quick';
-            renderAll();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-        });
-        box.querySelectorAll('.btn-autofill-goto-cm').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            sessionState.activeTab = 'assistant';
-            sessionState.assistantMode = 'cm';
-            renderAll();
+            renderBannerAndIndicators();
+            renderNavigation();
+            renderAssistantModeSwitch();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           });
         });
 
-        box.scrollTop = box.scrollHeight;
+        box.querySelectorAll('.btn-autofill-goto-cm').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            sessionState.activeTab = 'assistant';
+            sessionState.assistantMode = 'cm';
+            renderBannerAndIndicators();
+            renderNavigation();
+            renderAssistantModeSwitch();
+            renderCmBenchmarkBanner();
+            renderCmInputsGrid();
+            renderCmVerdict();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
       }
 
       function isEmbeddedRuntime() {
@@ -3722,36 +3738,184 @@
         }
       }
 
+      function createAiError(code, detail) {
+        const err = new Error(code);
+        err.code = code;
+        err.detail = detail || '';
+        return err;
+      }
+
+      function parseGeminiErrorMessage(rawText, status) {
+        if (!rawText) return `HTTP ${status}`;
+        try {
+          const parsed = JSON.parse(rawText);
+          if (parsed && parsed.error && parsed.error.message) {
+            return String(parsed.error.message).trim();
+          }
+        } catch (e) {
+          // Risposta non JSON
+        }
+        return String(rawText).trim().slice(0, 260) || `HTTP ${status}`;
+      }
+
+      function extractGeminiReplyText(data) {
+        const parts = data?.candidates?.[0]?.content?.parts;
+        if (!Array.isArray(parts) || !parts.length) return '';
+        const visibleText = parts
+          .filter((p) => p && typeof p.text === 'string' && !p.thought)
+          .map((p) => p.text)
+          .join('\n')
+          .trim();
+        if (visibleText) return visibleText;
+        return parts
+          .filter((p) => p && typeof p.text === 'string')
+          .map((p) => p.text)
+          .join('\n')
+          .trim();
+      }
+
+      function buildAiFallbackMessage(err, isAutofill) {
+        const code = (err && (err.code || err.message)) || 'API_UNAVAILABLE';
+        const detail = (err && err.detail) ? String(err.detail) : '';
+        const isZeroQuota = code === 'RATE_LIMIT' && /limit:\s*0|billing|exceeded your current quota|per.?day|daily/i.test(detail);
+
+        if (code === 'AUTH_REQUIRED') {
+          return {
+            role: 'fallback',
+            title: 'Chiave API Gemini non valida o mancante',
+            text: isAutofill
+              ? 'Verifica che la chiave di Google AI Studio sia incollata correttamente (senza spazi) e attiva: gli screenshot sono rimasti pronti qui sotto per riprovare.'
+              : 'Controlla la chiave di Google AI Studio qui sopra (senza spazi e con API attiva). In alternativa copia subito il Super-Prompt.',
+            detail
+          };
+        }
+        if (isZeroQuota) {
+          return {
+            role: 'fallback',
+            title: 'Quota gratuita Gemini esaurita o a 0',
+            text: 'Google AI Studio ha rifiutato la richiesta su tutti i modelli disponibili (gemini-2.5-flash, flash-lite e 3-flash-preview). Controlla la quota del tuo progetto su aistudio.google.com oppure copia subito il Super-Prompt.',
+            detail
+          };
+        }
+        if (code === 'RATE_LIMIT') {
+          return {
+            role: 'fallback',
+            title: 'Limite temporaneo richieste Gemini',
+            text: isAutofill
+              ? 'Troppi invii ravvicinati sulla quota gratuita: attendi 15–20 secondi e riprova (gli screenshot sono rimasti allegati), oppure usa Copia Super-Prompt.'
+              : 'Troppi invii ravvicinati sulla quota gratuita: attendi 15–20 secondi e riprova, oppure copia subito il Super-Prompt.',
+            detail
+          };
+        }
+        if (code === 'BAD_REQUEST') {
+          return {
+            role: 'fallback',
+            title: isAutofill ? 'Estrazione rifiutata da Gemini' : 'Richiesta rifiutata da Gemini',
+            text: 'Leggi il dettaglio restituito da Google qui sotto (es. immagine non supportata o restrizione account), oppure usa Copia Super-Prompt.',
+            detail
+          };
+        }
+        return {
+          role: 'fallback',
+          title: isAutofill ? 'Estrazione automatica non riuscita' : 'Servizio AI non raggiungibile',
+          text: isAutofill
+            ? 'Impossibile completare la lettura strutturata degli screenshot (rimasti allegati qui sotto). Riprova oppure premi "Chiedi in chat AI".'
+            : 'Connessione temporaneamente non disponibile o risposta non valida. Riprova tra qualche secondo oppure copia il Super-Prompt.',
+          detail
+        };
+      }
+
       async function callGeminiWithBackoff(payload, apiKey) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey || '')}`;
-        const delays = [1000, 2000, 4000];
-        for (let i = 0; i <= delays.length; i++) {
-          let res;
-          try {
-            res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-          } catch (netErr) {
-            if (i < delays.length) {
-              await new Promise((r) => setTimeout(r, delays[i]));
+        const cleanKey = (apiKey || '').trim();
+        // Con chiave personale AI Studio usiamo prima i modelli stabili con quota gratuita più capiente,
+        // passando automaticamente ai fallback se un modello risponde 429 o 404.
+        // In anteprima integrata senza chiave personale restiamo su gemini-3-flash-preview.
+        const models = cleanKey
+          ? ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview']
+          : ['gemini-3-flash-preview'];
+
+        const retryDelays = [1000, 2000, 4000];
+        let lastErr = createAiError('API_UNAVAILABLE', 'Nessuna risposta dal server Gemini');
+
+        for (let mIdx = 0; mIdx < models.length; mIdx++) {
+          const model = models[mIdx];
+          const hasNextModel = mIdx < models.length - 1;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+          const maxAttempts = hasNextModel ? 2 : retryDelays.length + 1;
+
+          for (let attempt = 0; attempt < maxAttempts; attempt++) {
+            let res;
+            try {
+              res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+            } catch (netErr) {
+              lastErr = createAiError('API_UNAVAILABLE', `[${model}] Errore di rete o connessione assente`);
+              if (attempt < maxAttempts - 1) {
+                await new Promise((r) => setTimeout(r, retryDelays[attempt] || 1500));
+                continue;
+              }
+              break;
+            }
+
+            if (res.ok) {
+              const json = await res.json();
+              json._fitcheckModel = model;
+              return json;
+            }
+
+            let rawBody = '';
+            try { rawBody = await res.text(); } catch (e) { rawBody = ''; }
+            const errMsg = parseGeminiErrorMessage(rawBody, res.status);
+
+            // Chiave non valida o permessi negati: inutile provare altri modelli
+            if (res.status === 401 || res.status === 403) {
+              throw createAiError('AUTH_REQUIRED', `[${model} · HTTP ${res.status}] ${errMsg}`);
+            }
+
+            // 400: chiave invalida vs parametro/richiesta non accettata
+            if (res.status === 400) {
+              if (/api.?key|credential|permission/i.test(errMsg)) {
+                throw createAiError('AUTH_REQUIRED', `[${model} · HTTP 400] ${errMsg}`);
+              }
+              lastErr = createAiError('BAD_REQUEST', `[${model} · HTTP 400] ${errMsg}`);
+              if (hasNextModel) break;
+              throw lastErr;
+            }
+
+            // 404: modello non disponibile su questa chiave -> passa subito al fallback
+            if (res.status === 404) {
+              lastErr = createAiError('API_UNAVAILABLE', `[${model} · HTTP 404] ${errMsg}`);
+              break;
+            }
+
+            // 429: se quota a 0 o esaurita passa subito al modello successivo senza sprecare tentativi
+            if (res.status === 429) {
+              lastErr = createAiError('RATE_LIMIT', `[${model} · HTTP 429] ${errMsg}`);
+              const isHardQuota = /limit:\s*0|daily|per.?day|exceeded your current quota|billing/i.test(errMsg);
+              if (isHardQuota && hasNextModel) {
+                break;
+              }
+              if (!isHardQuota && attempt < maxAttempts - 1) {
+                await new Promise((r) => setTimeout(r, retryDelays[attempt] || 1500));
+                continue;
+              }
+              break;
+            }
+
+            // 5xx: sovraccarico temporaneo -> breve attesa e poi eventuale fallback
+            lastErr = createAiError('API_UNAVAILABLE', `[${model} · HTTP ${res.status}] ${errMsg}`);
+            if (attempt < maxAttempts - 1) {
+              await new Promise((r) => setTimeout(r, retryDelays[attempt] || 1500));
               continue;
             }
-            throw new Error('API_UNAVAILABLE');
-          }
-
-          if (res.ok) return await res.json();
-          if (res.status === 401 || res.status === 403) throw new Error('AUTH_REQUIRED');
-          if (res.status === 404) throw new Error('API_UNAVAILABLE');
-          if (res.status === 400) {
-            let errBody = '';
-            try { errBody = await res.text(); } catch (e) { errBody = ''; }
-            if (/api.?key|credential|permission/i.test(errBody)) throw new Error('AUTH_REQUIRED');
-            throw new Error('BAD_REQUEST');
-          }
-          if (i < delays.length) {
-            await new Promise((r) => setTimeout(r, delays[i]));
-          } else {
-            throw new Error(res.status === 429 ? 'RATE_LIMIT' : 'API_UNAVAILABLE');
+            break;
           }
         }
+
+        throw lastErr;
       }
 
       /* -------------------------------------------------------------------
@@ -3903,7 +4067,7 @@
 
         try {
           const data = await callGeminiWithBackoff(payload, userKey);
-          const rawJsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const rawJsonText = extractGeminiReplyText(data);
           const cleanedJsonText = rawJsonText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
           const parsed = JSON.parse(cleanedJsonText);
 
@@ -4043,21 +4207,7 @@
           if (!sessionState.aiPendingImages.length && attachedImages.length) {
             sessionState.aiPendingImages = attachedImages;
           }
-          const auth = err && err.message === 'AUTH_REQUIRED';
-          const rate = err && err.message === 'RATE_LIMIT';
-          sessionState.aiMessages.push({
-            role: 'fallback',
-            title: auth
-              ? 'Serve la tua chiave API gratuita'
-              : rate
-                ? 'Limite richieste temporaneo raggiunto'
-                : 'Estrazione automatica non riuscita',
-            text: auth
-              ? 'Inserisci la chiave gratuita di Google AI Studio qui sopra: gli screenshot sono rimasti pronti qui sotto per riprovare subito.'
-              : rate
-                ? 'Attendi qualche secondo e riprova (gli screenshot sono rimasti allegati), oppure usa Copia Super-Prompt.'
-                : 'Non sono riuscito a leggere in formato strutturato lo screenshot. Gli screenshot sono rimasti allegati: riprova oppure premi "Chiedi in chat AI".'
-          });
+          sessionState.aiMessages.push(buildAiFallbackMessage(err, true));
         } finally {
           sessionState.aiBusy = false;
           if (sendBtn) sendBtn.disabled = false;
@@ -4130,7 +4280,8 @@
         sendLbl.textContent = attachedImages.length ? 'Analisi screenshot...' : 'Elaborazione...';
 
         const prior = sessionState.aiMessages.filter((m) => m.role === 'user' || m.role === 'model' || m.role === 'autofill');
-        const contents = prior.map((t, i) => {
+        const contents = [];
+        prior.forEach((t, i) => {
           const isLastUser = i === prior.length - 1 && t.role === 'user';
           const baseText = t.role === 'autofill' ? (t.contextText || '') : t.text;
           const textPart = isLastUser
@@ -4152,10 +4303,13 @@
             });
           }
 
-          return {
-            role: t.role === 'user' ? 'user' : 'model',
-            parts
-          };
+          const role = t.role === 'user' ? 'user' : 'model';
+          // Unisce eventuali turni utente consecutivi (es. dopo un precedente errore) per evitare errori 400
+          if (contents.length && contents[contents.length - 1].role === role) {
+            contents[contents.length - 1].parts.push(...parts);
+          } else {
+            contents.push({ role, parts });
+          }
         });
 
         const payload = {
@@ -4169,29 +4323,15 @@
 
         try {
           const data = await callGeminiWithBackoff(payload, userKey);
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          const reply = extractGeminiReplyText(data);
           sessionState.aiMessages = sessionState.aiMessages.filter((m) => m.role !== 'loading');
-          sessionState.aiMessages.push(reply ? { role: 'model', text: reply.trim() } : { role: 'fallback', title: 'Risposta vuota', text: 'Usa Copia Super-Prompt per incollare la domanda su Gemini o ChatGPT.' });
+          sessionState.aiMessages.push(reply ? { role: 'model', text: reply } : { role: 'fallback', title: 'Risposta vuota', text: 'Usa Copia Super-Prompt per incollare la domanda su Gemini o ChatGPT.' });
         } catch (err) {
           sessionState.aiMessages = sessionState.aiMessages.filter((m) => m.role !== 'loading');
           if (!sessionState.aiPendingImages.length && attachedImages.length) {
             sessionState.aiPendingImages = attachedImages;
           }
-          const auth = err && err.message === 'AUTH_REQUIRED';
-          const rate = err && err.message === 'RATE_LIMIT';
-          sessionState.aiMessages.push({
-            role: 'fallback',
-            title: auth
-              ? 'Serve la tua chiave API gratuita (o usa Copia 1-Tap)'
-              : rate
-                ? 'Limite temporaneo richieste Gemini'
-                : 'Servizio AI non raggiungibile',
-            text: auth
-              ? 'Su link pubblico la chat diretta (inclusa l’analisi screenshot) usa la tua chiave gratuita di Google AI Studio salvata solo in locale. In alternativa copia subito il Super-Prompt.'
-              : rate
-                ? 'Troppi invii ravvicinati sulla quota gratuita: attendi 10–15 secondi e riprova, oppure copia subito il Super-Prompt.'
-                : 'Connessione temporaneamente non disponibile o immagine non elaborabile. Riprova oppure copia il Super-Prompt.'
-          });
+          sessionState.aiMessages.push(buildAiFallbackMessage(err, false));
         } finally {
           sessionState.aiBusy = false;
           sendBtn.disabled = false;
