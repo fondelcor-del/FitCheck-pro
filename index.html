@@ -596,78 +596,78 @@
             <button type="button" data-ai-prompt="Vorrei indossarlo a strati (es. sopra camicia o maglione spesso): devo salire di taglia?" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 text-[11px] font-semibold border border-slate-200/80 transition-colors">
               Consiglio layering
             </button>
+            <button type="button" data-ai-prompt="Ho acquistato questo capo e mi va benissimo: leggi i dettagli dagli screenshot e prepara la scheda da salvare nel mio Diario." class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-bold border border-emerald-200/90 transition-colors">
+              + Salva nel Diario
+            </button>
           </div>
         </div>
 
-        <!-- Allegati Screenshot (Scheda prodotto / Tabella taglie — max 3) -->
-        <div class="pt-1 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <label
-              for="input-ai-images"
-              id="label-ai-upload"
-              class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-[0.99] border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all select-none"
-            >
+        <!-- Caricamento Screenshot (max 3) & Anteprima -->
+        <div class="space-y-2 pt-1">
+          <label
+            id="label-ai-upload"
+            for="input-ai-images"
+            class="w-full min-h-[46px] px-3 py-2 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/80 active:scale-[0.99] border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center justify-between gap-2 cursor-pointer transition-all"
+          >
+            <span class="flex items-center gap-2 min-w-0">
               <svg class="w-4 h-4 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
                 <circle cx="8.5" cy="8.5" r="1.5"/>
                 <polyline points="21 15 16 10 5 21"/>
               </svg>
-              <span id="ai-upload-btn-text">Allega Screenshot (Scheda / Tabella Taglie)</span>
-              <span id="ai-upload-count-pill" class="px-1.5 py-0.5 rounded-md bg-white/90 text-emerald-800 text-[10px] font-extrabold border border-emerald-200">0/3</span>
-            </label>
-            <input
-              type="file"
-              id="input-ai-images"
-              accept="image/*"
-              multiple
-              class="hidden"
-            />
-          </div>
+              <span id="ai-upload-btn-text" class="truncate">Allega Screenshot (Scheda / Tabella Taglie)</span>
+            </span>
+            <span id="ai-upload-count-pill" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-emerald-200 text-[10px] font-extrabold text-emerald-800">0/3</span>
+            <input type="file" id="input-ai-images" accept="image/*" multiple class="hidden" />
+          </label>
 
-          <!-- Anteprima miniature screenshot pronti all'invio -->
           <div id="ai-attachments-preview" class="hidden flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
 
-          <!-- Barra Auto-Fill strutturato: sempre visibile per accesso immediato -->
+          <!-- Pulsante Auto-Fill diretto dagli screenshot -->
           <div id="ai-autofill-bar" class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1.5 fade-in">
             <button
               type="button"
               id="btn-ai-autofill"
-              class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-all"
+              class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-2 transition-all"
             >
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              </svg>
               <span id="btn-ai-autofill-label">Leggi Screenshot &amp; Compila Campi (Auto-Fill)</span>
             </button>
-            <p id="ai-autofill-hint" class="text-[10px] text-emerald-900/90 text-center leading-snug">
+            <p id="ai-autofill-hint" class="text-[11px] text-emerald-900/90 leading-snug text-center">
               Allega gli screenshot sopra oppure tocca qui per sceglierli e compilare subito Categoria, Brand, Taglio, Tessuto e CM.
             </p>
           </div>
         </div>
 
-        <!-- Input & Doppia Azione Ibrida -->
-        <div class="space-y-2">
+        <!-- Campo domanda & Pulsanti invio / copia -->
+        <div class="space-y-2 pt-1">
           <textarea
             id="ai-user-input"
-            rows="3"
-            placeholder="Scrivi un dubbio, oppure allega gli screenshot sopra e premi subito Chiedi in chat AI..."
-            class="w-full p-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+            rows="2"
+            placeholder="Fai una domanda, incolla uno screenshot oppure chiedi di aggiungere un capo al Diario..."
+            class="w-full p-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-medium leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
           ></textarea>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               type="button"
               id="btn-ai-send"
-              class="min-h-[46px] px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all"
+              class="min-h-[46px] px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 transition-all"
             >
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
               <span id="btn-ai-send-label">Chiedi in chat AI</span>
             </button>
 
             <button
               type="button"
               id="btn-ai-copy-prompt"
-              class="min-h-[46px] px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all"
+              class="min-h-[46px] px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
             >
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span>Copia per Gemini / ChatGPT</span>
             </button>
           </div>
@@ -3590,74 +3590,323 @@
         renderAiChatMessages();
       }
 
+      /* -------------------------------------------------------------------
+         10D. BOZZE DIARIO DA CHAT AI (CONFERMA 1-TAP, 0 RICHIESTE EXTRA)
+         ------------------------------------------------------------------- */
+      function normalizeDiaryOutcome(rawOutcome) {
+        const v = String(rawOutcome || '').trim().toLowerCase();
+        if (v === 'perfect' || v === 'perfetto' || v === 'tenuto' || v === 'ok') return 'perfect';
+        if (v === 'small' || v === 'stretto' || v === 'corto' || v === 'piccolo') return 'small';
+        if (v === 'large' || v === 'largo' || v === 'lungo' || v === 'grande' || v === 'ampio') return 'large';
+        if (v === 'returned' || v === 'reso' || v === 'scartato' || v === 'restituito') return 'returned';
+        return 'perfect';
+      }
+
+      function parseDiaryDraftsFromReply(rawReply) {
+        const text = String(rawReply || '');
+        const drafts = [];
+        const tagRegex = /\[FITCHECK_DIARY_DRAFT\]([\s\S]*?)\[\/FITCHECK_DIARY_DRAFT\]/gi;
+
+        const cleanText = text.replace(tagRegex, (_, inner) => {
+          const jsonText = String(inner || '')
+            .replace(/^```(?:json)?\s*/i, '')
+            .replace(/```\s*$/i, '')
+            .trim();
+          if (!jsonText) return '';
+          try {
+            const parsed = JSON.parse(jsonText);
+            const items = Array.isArray(parsed) ? parsed : [parsed];
+            items.forEach((item, idx) => {
+              if (!item || typeof item !== 'object') return;
+              const brandItem = String(item.brandItem || item.brand || item.item || '').trim();
+              const sizeTried = String(item.sizeTried || item.size || '').trim();
+              const comment = String(item.comment || item.notes || item.note || '').trim();
+              if (!brandItem && !sizeTried && !comment) return;
+              drafts.push({
+                id: `draft_${Date.now()}_${drafts.length}_${idx}`,
+                brandItem,
+                sizeTried,
+                outcome: normalizeDiaryOutcome(item.outcome),
+                comment,
+                status: 'pending', // 'pending' | 'saved' | 'discarded'
+                savedNoteId: null
+              });
+            });
+          } catch (err) {
+            // Ignora blocchi malformati senza interrompere la chat
+          }
+          return '';
+        }).replace(/\n{3,}/g, '\n\n').trim();
+
+        return { cleanText, drafts };
+      }
+
+      function hasSimilarDiaryEntry(brandItem, sizeTried) {
+        const b = String(brandItem || '').trim().toLowerCase();
+        const s = String(sizeTried || '').trim().toLowerCase();
+        if (b.length < 2) return false;
+        return (appData.notes || []).some((n) => {
+          const nb = String(n.brandItem || '').trim().toLowerCase();
+          const ns = String(n.sizeTried || '').trim().toLowerCase();
+          const sameBrand = nb === b || (nb.length >= 4 && (nb.includes(b) || b.includes(nb)));
+          return sameBrand && (!s || ns === s);
+        });
+      }
+
+      function confirmDiaryDraftFromAi(msgIdx, draftIdx) {
+        const msg = sessionState.aiMessages[msgIdx];
+        const draft = msg && Array.isArray(msg.diaryDrafts) ? msg.diaryDrafts[draftIdx] : null;
+        if (!draft || draft.status === 'saved') return;
+
+        const brandItem = String(draft.brandItem || '').trim();
+        const sizeTried = String(draft.sizeTried || '').trim();
+        const outcome = normalizeDiaryOutcome(draft.outcome);
+        const comment = String(draft.comment || '').trim();
+
+        if (!brandItem || !sizeTried) {
+          showToast('Inserisci almeno Brand/Capo e Taglia prima di salvare');
+          return;
+        }
+
+        const newNoteId = `ai_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        appData.notes.unshift({
+          id: newNoteId,
+          date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
+          brandItem,
+          sizeTried,
+          outcome,
+          comment
+        });
+
+        draft.brandItem = brandItem;
+        draft.sizeTried = sizeTried;
+        draft.outcome = outcome;
+        draft.comment = comment;
+        draft.status = 'saved';
+        draft.savedNoteId = newNoteId;
+
+        saveToStorage();
+        renderBannerAndIndicators();
+        renderBrandDiaryBox();
+        renderVerdict();
+        renderNotesList();
+        renderAiChatMessages();
+        showToast('Salvato nel Diario!');
+      }
+
+      function undoDiaryDraftFromAi(msgIdx, draftIdx) {
+        const msg = sessionState.aiMessages[msgIdx];
+        const draft = msg && Array.isArray(msg.diaryDrafts) ? msg.diaryDrafts[draftIdx] : null;
+        if (!draft || draft.status !== 'saved') return;
+
+        if (draft.savedNoteId) {
+          appData.notes = (appData.notes || []).filter((n) => n.id !== draft.savedNoteId);
+          saveToStorage();
+        }
+        draft.status = 'pending';
+        draft.savedNoteId = null;
+
+        renderBannerAndIndicators();
+        renderBrandDiaryBox();
+        renderVerdict();
+        renderNotesList();
+        renderAiChatMessages();
+        showToast('Salvataggio annullato');
+      }
+
+      function renderAiDiaryDraftCard(draft, msgIdx, draftIdx) {
+        const outcomeLabels = {
+          perfect: 'Perfetto (Tenuto)',
+          small: 'Stretto / Corto',
+          large: 'Largo / Lungo',
+          returned: 'Scartato / Reso'
+        };
+
+        if (draft.status === 'saved') {
+          return `
+            <div class="mt-2 p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 space-y-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-emerald-900">✓ Salvato nel Diario</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">${escapeHtml(outcomeLabels[draft.outcome] || 'Perfetto')}</span>
+              </div>
+              <div class="text-[11px] text-emerald-900 leading-snug">
+                <strong>${escapeHtml(draft.brandItem)}</strong> · Taglia <strong>${escapeHtml(draft.sizeTried)}</strong>${draft.comment ? ` — ${escapeHtml(draft.comment)}` : ''}
+              </div>
+              <div class="flex items-center gap-2 pt-0.5">
+                <button type="button" data-ai-draft-open-diary="1" class="flex-1 min-h-[36px] px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition-colors">
+                  Apri Diario →
+                </button>
+                <button type="button" data-ai-draft-undo="${msgIdx}:${draftIdx}" class="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold transition-colors">
+                  Annulla
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (draft.status === 'discarded') {
+          return `
+            <div class="mt-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500 flex items-center justify-between gap-2">
+              <span>Bozza Diario scartata</span>
+              <button type="button" data-ai-draft-restore="${msgIdx}:${draftIdx}" class="font-bold text-indigo-600 hover:underline">
+                Ripristina
+              </button>
+            </div>
+          `;
+        }
+
+        const isDuplicate = hasSimilarDiaryEntry(draft.brandItem, draft.sizeTried);
+        return `
+          <div class="mt-2 p-3 rounded-2xl bg-emerald-50/90 border-2 border-emerald-300 text-xs text-slate-900 space-y-2 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-emerald-900">Bozza Diario · Conferma 1-Tap</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white text-emerald-800 border border-emerald-200">Modificabile</span>
+            </div>
+            ${isDuplicate ? `
+              <div class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-medium">
+                Nota simile già presente nel Diario: controlla prima di salvare.
+              </div>
+            ` : ''}
+            <div class="space-y-1.5">
+              <input
+                type="text"
+                data-ai-draft-field="${msgIdx}:${draftIdx}:brandItem"
+                value="${escapeHtml(draft.brandItem)}"
+                placeholder="Brand e Modello (es. Zara Felpa Boxy)"
+                class="w-full min-w-0 min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white border border-emerald-300 text-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+              <div class="grid grid-cols-2 gap-1.5">
+                <input
+                  type="text"
+                  data-ai-draft-field="${msgIdx}:${draftIdx}:sizeTried"
+                  value="${escapeHtml(draft.sizeTried)}"
+                  placeholder="Taglia (es. S)"
+                  class="w-full min-w-0 min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white border border-emerald-300 text-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+                <select
+                  data-ai-draft-field="${msgIdx}:${draftIdx}:outcome"
+                  class="w-full min-w-0 min-h-[40px] px-2 py-1.5 rounded-xl bg-white border border-emerald-300 text-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                >
+                  <option value="perfect" ${draft.outcome === 'perfect' ? 'selected' : ''}>Perfetto (Tenuto)</option>
+                  <option value="small" ${draft.outcome === 'small' ? 'selected' : ''}>Stretto / Corto</option>
+                  <option value="large" ${draft.outcome === 'large' ? 'selected' : ''}>Largo / Lungo</option>
+                  <option value="returned" ${draft.outcome === 'returned' ? 'selected' : ''}>Scartato / Reso</option>
+                </select>
+              </div>
+              <input
+                type="text"
+                data-ai-draft-field="${msgIdx}:${draftIdx}:comment"
+                value="${escapeHtml(draft.comment)}"
+                placeholder="Nota pratica (es. Vestibilità ok, lunghezza giusta)"
+                class="w-full min-w-0 min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white border border-emerald-300 text-slate-900 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+            <div class="flex items-center gap-2 pt-0.5">
+              <button
+                type="button"
+                data-ai-draft-confirm="${msgIdx}:${draftIdx}"
+                class="flex-1 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm transition-all"
+              >
+                ✓ Conferma e salva nel Diario
+              </button>
+              <button
+                type="button"
+                data-ai-draft-discard="${msgIdx}:${draftIdx}"
+                class="min-h-[40px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs font-bold transition-colors"
+              >
+                Scarta
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
       function renderAiChatMessages() {
         const box = document.getElementById('ai-chat-messages');
         if (!sessionState.aiMessages.length) {
           box.innerHTML = `
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed space-y-1.5">
-              <div class="font-bold text-slate-800">Zero trascrizione: carica lo screenshot dello store</div>
-              <p>Fai uno screenshot della <strong>scheda prodotto</strong> o della <strong>tabella taglie</strong> (es. ASOS, Zalando, Zara, Vinted), caricalo qui sotto e scegli se premere <strong>Leggi Screenshot &amp; Compila Campi</strong> (compila in automatico <em>Calcolo Rapido</em> e <em>Verifica CM</em>) oppure <strong>Chiedi in chat AI</strong> per una risposta discorsiva.</p>
+              <div class="font-bold text-slate-800">Zero trascrizione: screenshot, consigli &amp; Diario 1-Tap</div>
+              <p>Carica 1–3 screenshot della <strong>scheda prodotto</strong> o <strong>tabella taglie</strong> e scegli <strong>Auto-Fill</strong> oppure <strong>Chiedi in chat AI</strong>. Se scrivi che hai comprato o provato un capo chiedendo di aggiungerlo al <strong>Diario</strong>, l'AI prepara subito la scheda pronta da confermare in 1 tocco.</p>
             </div>
           `;
           return;
         }
 
-        box.innerHTML = sessionState.aiMessages.map((msg) => {
+        box.innerHTML = sessionState.aiMessages.map((msg, msgIdx) => {
           if (msg.role === 'user') {
-            const thumbsHtml = Array.isArray(msg.images) && msg.images.length
-              ? `<div class="flex flex-wrap gap-1.5 mb-2">${msg.images.map((im, idx) => `<img src="${im.dataUrl}" alt="Screenshot allegato ${idx + 1}" class="w-16 h-16 rounded-xl object-cover border border-white/30 shadow-sm" />`).join('')}</div>`
+            const imgsHtml = Array.isArray(msg.images) && msg.images.length
+              ? `<div class="flex gap-1.5 justify-end flex-wrap mb-1.5">${msg.images.map((im, i) => `
+                  <img src="${im.dataUrl}" alt="Allegato ${i + 1}" class="w-16 h-16 object-cover rounded-xl border border-indigo-400/70 shadow-sm bg-white" />
+                `).join('')}</div>`
               : '';
-            return `<div class="flex justify-end"><div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-br-md bg-indigo-600 text-white text-xs leading-relaxed shadow-sm">${thumbsHtml}<div>${escapeHtml(msg.text).replace(/\n/g, '<br />')}</div></div></div>`;
-          }
-          if (msg.role === 'loading') {
-            return `<div class="flex justify-start"><div class="px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100 border border-slate-200 text-xs text-slate-600 font-semibold">${escapeHtml(msg.text || 'Analizzo misure, capi campione e vestibilità...')}</div></div>`;
-          }
-          if (msg.role === 'autofill') {
-            const rowsHtml = (msg.fields || []).map((f) => `
-              <div class="flex items-start justify-between gap-2 text-[11px] py-0.5 border-b border-emerald-200/60 last:border-0">
-                <span class="text-emerald-900/80 font-semibold shrink-0">${escapeHtml(f.label)}</span>
-                <span class="text-emerald-950 font-bold text-right">${escapeHtml(f.value)}</span>
-              </div>
-            `).join('');
             return `
-              <div class="flex justify-start">
-                <div class="w-full p-3.5 rounded-2xl rounded-bl-md bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 space-y-2.5 shadow-sm">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-extrabold text-emerald-900">✓ Campi compilati dagli screenshot</span>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">Auto-Fill</span>
+              <div class="flex justify-end">
+                <div class="max-w-[88%]">
+                  ${imgsHtml}
+                  <div class="px-3.5 py-2.5 rounded-2xl rounded-br-md bg-indigo-600 text-white text-xs font-medium leading-relaxed shadow-sm">
+                    ${escapeHtml(msg.text).replace(/\n/g, '<br />')}
                   </div>
-                  <div class="bg-white/80 rounded-xl px-2.5 py-1.5 border border-emerald-200/80">
-                    ${rowsHtml}
-                  </div>
-                  ${msg.summaryNote ? `<p class="text-[11px] text-emerald-900 leading-relaxed">${escapeHtml(msg.summaryNote)}</p>` : ''}
-                  ${msg.bodyTableNotice ? `<div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-snug">${escapeHtml(msg.bodyTableNotice)}</div>` : ''}
-                  <div class="grid ${msg.hasCm ? 'grid-cols-2' : 'grid-cols-1'} gap-2 pt-0.5">
-                    <button type="button" class="btn-autofill-goto-quick min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition-colors">
-                      Vedi Calcolo Rapido →
-                    </button>
-                    ${msg.hasCm ? `
-                      <button type="button" class="btn-autofill-goto-cm min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors">
-                        Vedi Verifica CM →
-                      </button>
-                    ` : ''}
-                  </div>
-                  <p class="text-[10px] text-emerald-800/80">Puoi fare altre domande su questi stessi screenshot qui sotto.</p>
                 </div>
               </div>
             `;
           }
+
+          if (msg.role === 'loading') {
+            return `
+              <div class="flex justify-start">
+                <div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100 border border-slate-200 text-xs text-slate-600 font-medium flex items-center gap-2 animate-pulse">
+                  <span class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+                  <span>${escapeHtml(msg.text || 'Elaborazione in corso...')}</span>
+                </div>
+              </div>
+            `;
+          }
+
+          if (msg.role === 'autofill') {
+            const fieldsHtml = Array.isArray(msg.fields) && msg.fields.length
+              ? `<div class="grid grid-cols-1 gap-1 text-[11px] text-emerald-950">${msg.fields.map((f) => `
+                  <div><strong class="text-emerald-900">${escapeHtml(f.label)}:</strong> ${escapeHtml(f.value)}</div>
+                `).join('')}</div>`
+              : '';
+            return `
+              <div class="flex justify-start">
+                <div class="max-w-[95%] w-full p-3.5 rounded-2xl rounded-bl-md bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-2.5 shadow-sm">
+                  <div class="font-extrabold text-emerald-900">✓ Auto-Fill completato dagli screenshot</div>
+                  ${fieldsHtml}
+                  ${msg.bodyTableNotice ? `<div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-snug">${escapeHtml(msg.bodyTableNotice)}</div>` : ''}
+                  ${msg.summaryNote ? `<p class="text-[11px] text-slate-700 leading-relaxed pt-1 border-t border-emerald-200/80">${escapeHtml(msg.summaryNote)}</p>` : ''}
+                  <div class="flex flex-wrap gap-2 pt-0.5">
+                    <button type="button" class="btn-autofill-goto-quick min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition-colors">
+                      Vedi Calcolo Rapido →
+                    </button>
+                    ${msg.hasCm ? `
+                      <button type="button" class="btn-autofill-goto-cm min-h-[36px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors">
+                        Vedi Verifica CM →
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
           if (msg.role === 'fallback') {
             return `
               <div class="flex justify-start">
-                <div class="max-w-[95%] p-3 rounded-2xl rounded-bl-md bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed space-y-2">
-                  <div class="font-bold text-amber-900">${escapeHtml(msg.title)}</div>
-                  <p>${escapeHtml(msg.text)}</p>
-                  ${msg.detail ? `<div class="p-2 rounded-xl bg-white/80 border border-amber-200/90 font-mono text-[10px] text-amber-900/90 break-words leading-snug">Dettaglio Google: ${escapeHtml(msg.detail)}</div>` : ''}
-                  <div class="flex flex-wrap gap-1.5 pt-0.5">
-                    <button type="button" class="btn-fallback-copy px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-bold">
+                <div class="max-w-[95%] w-full p-3.5 rounded-2xl rounded-bl-md bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-2.5 shadow-sm">
+                  <div class="font-extrabold text-amber-900">${escapeHtml(msg.title || 'Avviso AI')}</div>
+                  <p class="leading-relaxed">${escapeHtml(msg.text || '')}</p>
+                  ${msg.detail ? `
+                    <div class="p-2 rounded-xl bg-white/80 border border-amber-200 font-mono text-[10px] text-amber-900 break-words leading-snug">
+                      <strong>Dettaglio Google:</strong> ${escapeHtml(msg.detail)}
+                    </div>
+                  ` : ''}
+                  <div class="flex flex-wrap gap-2 pt-0.5">
+                    <button type="button" class="btn-fallback-copy min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition-colors">
                       Copia Super-Prompt (1-Tap)
                     </button>
-                    <button type="button" class="btn-fallback-open-key px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-[11px] font-bold">
+                    <button type="button" class="btn-fallback-open-key min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold transition-colors">
                       Inserisci Chiave API
                     </button>
                   </div>
@@ -3666,17 +3915,85 @@
             `;
           }
 
-          // Bolla risposta del modello AI
+          // Bolla risposta del modello AI (+ eventuali schede Bozza Diario 1-Tap)
+          const draftsHtml = Array.isArray(msg.diaryDrafts) && msg.diaryDrafts.length
+            ? msg.diaryDrafts.map((d, dIdx) => renderAiDiaryDraftCard(d, msgIdx, dIdx)).join('')
+            : '';
           return `
             <div class="flex justify-start">
-              <div class="max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100 border border-slate-200/90 text-xs text-slate-800 leading-relaxed shadow-sm">
-                ${formatAiReplyHtml(msg.text)}
+              <div class="max-w-[95%] w-full">
+                ${msg.text ? `
+                  <div class="inline-block max-w-full px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100 border border-slate-200/90 text-xs text-slate-800 leading-relaxed shadow-sm">
+                    ${formatAiReplyHtml(msg.text)}
+                  </div>
+                ` : ''}
+                ${draftsHtml}
               </div>
             </div>
           `;
         }).join('');
 
         box.scrollTop = box.scrollHeight;
+
+        // Listener campi editabili & azioni Conferma 1-Tap Bozza Diario
+        box.querySelectorAll('[data-ai-draft-field]').forEach((el) => {
+          const updateField = () => {
+            const [mIdxStr, dIdxStr, fieldKey] = el.getAttribute('data-ai-draft-field').split(':');
+            const m = sessionState.aiMessages[Number(mIdxStr)];
+            const d = m && Array.isArray(m.diaryDrafts) ? m.diaryDrafts[Number(dIdxStr)] : null;
+            if (d && fieldKey) d[fieldKey] = el.value;
+          };
+          el.addEventListener('input', updateField);
+          el.addEventListener('change', updateField);
+        });
+
+        box.querySelectorAll('[data-ai-draft-confirm]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [mIdxStr, dIdxStr] = btn.getAttribute('data-ai-draft-confirm').split(':');
+            confirmDiaryDraftFromAi(Number(mIdxStr), Number(dIdxStr));
+          });
+        });
+
+        box.querySelectorAll('[data-ai-draft-discard]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [mIdxStr, dIdxStr] = btn.getAttribute('data-ai-draft-discard').split(':');
+            const m = sessionState.aiMessages[Number(mIdxStr)];
+            const d = m && Array.isArray(m.diaryDrafts) ? m.diaryDrafts[Number(dIdxStr)] : null;
+            if (d) {
+              d.status = 'discarded';
+              renderAiChatMessages();
+            }
+          });
+        });
+
+        box.querySelectorAll('[data-ai-draft-restore]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [mIdxStr, dIdxStr] = btn.getAttribute('data-ai-draft-restore').split(':');
+            const m = sessionState.aiMessages[Number(mIdxStr)];
+            const d = m && Array.isArray(m.diaryDrafts) ? m.diaryDrafts[Number(dIdxStr)] : null;
+            if (d) {
+              d.status = 'pending';
+              renderAiChatMessages();
+            }
+          });
+        });
+
+        box.querySelectorAll('[data-ai-draft-undo]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [mIdxStr, dIdxStr] = btn.getAttribute('data-ai-draft-undo').split(':');
+            undoDiaryDraftFromAi(Number(mIdxStr), Number(dIdxStr));
+          });
+        });
+
+        box.querySelectorAll('[data-ai-draft-open-diary]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            sessionState.activeTab = 'notes';
+            renderBannerAndIndicators();
+            renderNavigation();
+            renderNotesList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
 
         // Listener pulsanti nei box di fallback
         box.querySelectorAll('.btn-fallback-copy').forEach((btn) => {
@@ -4316,7 +4633,7 @@
           contents,
           systemInstruction: {
             parts: [{
-              text: 'Sei il consulente esperto di vestibilità, modellistica e proporzioni corporee di FitCheck Pro. Rispondi in italiano in modo conciso, pratico e leggibile su iPhone. Quando l’utente allega screenshot di store (schede prodotto, foto indossate, composizione o tabelle taglie) o fa domande: 1) Estrai subito i dati rilevanti letti dall’immagine (brand/modello, composizione, taglio, altezza/taglia del modello se presenti, e misure chiave in cm — convertendo eventuali pollici in cm e distinguendo tra misure del CORPO e misure del CAPO piatto/circonferenza); 2) Confrontali matematicamente con i Capi Campione in cm, le misure corporee e il Diario forniti nel contesto; 3) Incrocia il capo con l’Analisi Corporea & Guida Stile Personale dell’utente se presente (segnalando con onestà e senza giri di parole se il taglio, la lunghezza, la vita o il fondo caviglia valorizzano le sue proporzioni oppure violano le regole "Cosa evitare"); 4) Dai un verdetto netto: Taglia consigliata, giudizio stilistico sulle sue proporzioni ed eventuali rischi di reso. Se un dato nello screenshot è sfocato o manca, dichiaralo chiaramente senza inventare numeri.'
+              text: 'Sei il consulente esperto di vestibilità, modellistica e proporzioni corporee di FitCheck Pro. Rispondi in italiano in modo conciso, pratico e leggibile su iPhone. Quando l’utente allega screenshot di store (schede prodotto, foto indossate, composizione o tabelle taglie) o fa domande: 1) Estrai subito i dati rilevanti letti dall’immagine (brand/modello, composizione, taglio, altezza/taglia del modello se presenti, e misure chiave in cm — convertendo eventuali pollici in cm e distinguendo tra misure del CORPO e misure del CAPO piatto/circonferenza); 2) Confrontali matematicamente con i Capi Campione in cm, le misure corporee e il Diario forniti nel contesto; 3) Incrocia il capo con l’Analisi Corporea & Guida Stile Personale dell’utente se presente (segnalando con onestà e senza giri di parole se il taglio, la lunghezza, la vita o il fondo caviglia valorizzano le sue proporzioni oppure violano le regole "Cosa evitare"); 4) Dai un verdetto netto: Taglia consigliata, giudizio stilistico sulle sue proporzioni ed eventuali rischi di reso. Se un dato nello screenshot è sfocato o manca, dichiaralo chiaramente senza inventare numeri.\n\nFUNZIONE SALVATAGGIO DIARIO (CONFERMA 1-TAP): se e SOLO se l’utente ti chiede esplicitamente di aggiungere, salvare o registrare un capo nel Diario (ad esempio "aggiungi questa felpa al diario", "salva questo acquisto nel diario", "segnalo nel diario"), rispondi brevemente dicendo che hai preparato la scheda qui sotto pronta da confermare in 1 tocco e IN FONDO alla tua risposta includi ESATTAMENTE questo blocco JSON valido (senza altri commenti dopo il tag di chiusura):\n[FITCHECK_DIARY_DRAFT]{"brandItem":"Brand e Modello del capo","sizeTried":"Taglia acquistata o provata (es. S, W31 L32, EU 45.5)","outcome":"perfect","comment":"Breve nota pratica su vestibilità, taglio e misure utili"}[/FITCHECK_DIARY_DRAFT]\nRegole per il blocco Diario: "outcome" deve essere UNO tra "perfect" (perfetto/tenuto), "small" (stretto/corto), "large" (largo/lungo), "returned" (scartato/reso). Se la taglia non è specificata né nel testo né negli screenshot, lascia "sizeTried":"" così l’utente può completarla prima di confermare. NON includere mai [FITCHECK_DIARY_DRAFT] se l’utente sta solo chiedendo un consiglio prima di comprare.'
             }]
           }
         };
@@ -4324,8 +4641,17 @@
         try {
           const data = await callGeminiWithBackoff(payload, userKey);
           const reply = extractGeminiReplyText(data);
+          const parsedDiary = parseDiaryDraftsFromReply(reply);
           sessionState.aiMessages = sessionState.aiMessages.filter((m) => m.role !== 'loading');
-          sessionState.aiMessages.push(reply ? { role: 'model', text: reply } : { role: 'fallback', title: 'Risposta vuota', text: 'Usa Copia Super-Prompt per incollare la domanda su Gemini o ChatGPT.' });
+          if (parsedDiary.cleanText || parsedDiary.drafts.length) {
+            sessionState.aiMessages.push({
+              role: 'model',
+              text: parsedDiary.cleanText || 'Ho preparato la scheda per il Diario qui sotto: controlla i campi e tocca Conferma per salvarla.',
+              diaryDrafts: parsedDiary.drafts
+            });
+          } else {
+            sessionState.aiMessages.push({ role: 'fallback', title: 'Risposta vuota', text: 'Usa Copia Super-Prompt per incollare la domanda su Gemini o ChatGPT.' });
+          }
         } catch (err) {
           sessionState.aiMessages = sessionState.aiMessages.filter((m) => m.role !== 'loading');
           if (!sessionState.aiPendingImages.length && attachedImages.length) {
